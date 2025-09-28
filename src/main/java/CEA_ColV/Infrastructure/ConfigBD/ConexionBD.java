@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionBD {
-    private static final String URL = "jdbc:postgresql://localhost:5432/actividad";
+    private static final String URL = "jdbc:postgresql://localhost:5432/Actividad";
     private static final String USUARIO = "Teddy";
     private static final String CONTRASENA = "9098";
 
