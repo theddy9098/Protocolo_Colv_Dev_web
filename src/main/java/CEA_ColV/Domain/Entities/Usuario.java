@@ -1,10 +1,10 @@
 package CEA_ColV.Domain.Entities;
 
 public class Usuario {
-    public int id;
-    public String clave;
-    public String nombre;
-    public String rol;
+    private int id;
+    private String clave;
+    private String nombre;
+    private String rol;
 
     public Usuario(int id, String clave, String nombre, String rol) {
         this.id = id;
