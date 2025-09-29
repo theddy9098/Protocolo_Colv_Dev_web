@@ -20,7 +20,7 @@ public class UsuarioRepositoryImp implements UsuarioRepository {
     @Override
     public boolean crear(Usuario usuario) {
         try {
-            String sql = "INSERT INTO usuarios (clave, nombre, rol) VALUES (?, ?, ?)";
+            String sql = "INSERT INTO usuario (clave, nombre, rol) VALUES (?, ?, ?)";
             PreparedStatement stmt = connection.prepareStatement(sql);
             stmt.setString(1, usuario.getClave());
             stmt.setString(2, usuario.getNombre());
@@ -35,7 +35,7 @@ public class UsuarioRepositoryImp implements UsuarioRepository {
 
     @Override
     public boolean actualizar(Usuario usuario) {
-    String sql = "UPDATE usuarios SET clave = ?, nombre = ?, rol = ? WHERE id = ?";
+    String sql = "UPDATE usuario SET clave = ?, nombre = ?, rol = ? WHERE id = ?";
     try (Connection cn = ConexionBD.getConnection();
          PreparedStatement stmt = cn.prepareStatement(sql)) {
 
@@ -55,7 +55,7 @@ public class UsuarioRepositoryImp implements UsuarioRepository {
     @Override
     public Usuario buscarPorId(int id) {
         try {
-            String sql = "SELECT * FROM usuarios WHERE id=?";
+            String sql = "SELECT * FROM usuario WHERE id=?";
             PreparedStatement stmt = connection.prepareStatement(sql);
             stmt.setInt(1, id);
             ResultSet rs = stmt.executeQuery();
@@ -76,7 +76,7 @@ public class UsuarioRepositoryImp implements UsuarioRepository {
     @Override
     public boolean eliminar(Usuario usuario) {
         try {
-            String sql = "DELETE FROM usuarios WHERE id=?";
+            String sql = "DELETE FROM usuario WHERE id=?";
             PreparedStatement stmt = connection.prepareStatement(sql);
             stmt.setInt(1, usuario.getId());
             int rowsAffected = stmt.executeUpdate();
