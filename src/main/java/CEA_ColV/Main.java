@@ -1,5 +1,9 @@
 package CEA_ColV;
 
+import CEA_ColV.Application.UsesCases.ActualizarUsuario;
+import CEA_ColV.Application.UsesCases.BuscarUsuario;
+import CEA_ColV.Application.UsesCases.CrearUsuario;
+import CEA_ColV.Application.UsesCases.ElimarUsuario;
 import CEA_ColV.Domain.Entities.Usuario;
 import CEA_ColV.Infrastructure.ConfigBD.ConexionBD;
 import CEA_ColV.Infrastructure.Persistente.UsuarioRepositoryImp;
@@ -10,6 +14,13 @@ public class Main {
     public static void main(String[] args) {
         var connection = ConexionBD.getConnection();
         var repository = new UsuarioRepositoryImp(connection);
+        
+        // Crear instancias de los casos de uso
+        var crearUsuario = new CrearUsuario(repository);
+        var buscarUsuario = new BuscarUsuario(repository);
+        var actualizarUsuario = new ActualizarUsuario(repository);
+        var eliminarUsuario = new ElimarUsuario(repository);
+        
         Scanner scanner = new Scanner(System.in);
         int opcion;
 
@@ -36,7 +47,7 @@ public class Main {
                     String rol = scanner.nextLine();
 
                     Usuario nuevoUsuario = new Usuario(0, clave, nombre, rol);
-                    boolean creado = repository.crear(nuevoUsuario);
+                    boolean creado = crearUsuario.ejecutar(nuevoUsuario);
                     System.out.println(creado ? "Usuario creado exitosamente" : "Error al crear usuario");
                     break;
 
@@ -44,7 +55,7 @@ public class Main {
                     System.out.println("\n-- Buscar Usuario --");
                     System.out.print("Ingrese ID del usuario: ");
                     int id = scanner.nextInt();
-                    Usuario encontrado = repository.buscarPorId(id);
+                    Usuario encontrado = buscarUsuario.ejecutar(id);
                     if (encontrado != null) {
                         System.out.println("Usuario encontrado: " + encontrado.getNombre());
                     } else {
@@ -58,7 +69,7 @@ public class Main {
                     int idActualizar = scanner.nextInt();
                     scanner.nextLine();
 
-                    Usuario usuarioActualizar = repository.buscarPorId(idActualizar);
+                    Usuario usuarioActualizar = buscarUsuario.ejecutar(idActualizar);
                     if (usuarioActualizar != null) {
                         System.out.print("Nueva clave: ");
                         usuarioActualizar.setClave(scanner.nextLine());
@@ -67,7 +78,7 @@ public class Main {
                         System.out.print("Nuevo rol: ");
                         usuarioActualizar.setRol(scanner.nextLine());
 
-                        boolean actualizado = repository.actualizar(usuarioActualizar);
+                        boolean actualizado = actualizarUsuario.ejecutar(usuarioActualizar);
                         System.out.println(actualizado ? "Usuario actualizado exitosamente" : "Error al actualizar usuario");
                     } else {
                         System.out.println("Usuario no encontrado");
@@ -78,9 +89,9 @@ public class Main {
                     System.out.println("\n-- Eliminar Usuario --");
                     System.out.print("Ingrese ID del usuario a eliminar: ");
                     int idEliminar = scanner.nextInt();
-                    Usuario usuarioEliminar = repository.buscarPorId(idEliminar);
+                    Usuario usuarioEliminar = buscarUsuario.ejecutar(idEliminar);
                     if (usuarioEliminar != null) {
-                        boolean eliminado = repository.eliminar(usuarioEliminar);
+                        boolean eliminado = eliminarUsuario.ejecutar(usuarioEliminar);
                         System.out.println(eliminado ? "Usuario eliminado exitosamente" : "Error al eliminar usuario");
                     } else {
                         System.out.println("Usuario no encontrado");

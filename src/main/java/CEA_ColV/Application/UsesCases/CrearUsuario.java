@@ -3,7 +3,7 @@ package CEA_ColV.Application.UsesCases;
 import CEA_ColV.Domain.Entities.Usuario;
 import CEA_ColV.Domain.repositories.UsuarioRepository;
 
-class CrearUsuario {
+public class CrearUsuario {
         private UsuarioRepository repo;
 
         public CrearUsuario(UsuarioRepository repo) {
